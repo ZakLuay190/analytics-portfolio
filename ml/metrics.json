@@ -1,0 +1,154 @@
+{
+  "random_seed": 42,
+  "scikit_learn_version": "1.9.1",
+  "training_rows": 133,
+  "test_rows": 45,
+  "training_cross_validation": {
+    "Majority baseline": {
+      "fold_macro_f1": [
+        0.1929824561403509,
+        0.1929824561403509,
+        0.1801801801801802,
+        0.1851851851851852,
+        0.1981981981981982
+      ],
+      "mean_macro_f1": 0.18990569516885308,
+      "sd_macro_f1": 0.0063963642632978825
+    },
+    "Logistic regression": {
+      "fold_macro_f1": [
+        0.9619047619047619,
+        0.9619047619047619,
+        1.0,
+        0.9649122807017543,
+        1.0
+      ],
+      "mean_macro_f1": 0.9777443609022557,
+      "sd_macro_f1": 0.01820480715840188
+    },
+    "Random forest": {
+      "fold_macro_f1": [
+        0.9269005847953217,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "mean_macro_f1": 0.9853801169590642,
+      "sd_macro_f1": 0.029239766081871333
+    }
+  },
+  "selected_model": "Random forest",
+  "holdout": {
+    "Random forest": {
+      "correct_predictions": 45,
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "confusion_matrix": [
+        [
+          15,
+          0,
+          0
+        ],
+        [
+          0,
+          18,
+          0
+        ],
+        [
+          0,
+          0,
+          12
+        ]
+      ],
+      "per_class": {
+        "class_0": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 15.0
+        },
+        "class_1": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 18.0
+        },
+        "class_2": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 12.0
+        },
+        "accuracy": 1.0,
+        "macro avg": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 45.0
+        },
+        "weighted avg": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 45.0
+        }
+      }
+    },
+    "Majority baseline": {
+      "correct_predictions": 18,
+      "accuracy": 0.4,
+      "macro_f1": 0.19047619047619047,
+      "confusion_matrix": [
+        [
+          0,
+          15,
+          0
+        ],
+        [
+          0,
+          18,
+          0
+        ],
+        [
+          0,
+          12,
+          0
+        ]
+      ],
+      "per_class": {
+        "class_0": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 15.0
+        },
+        "class_1": {
+          "precision": 0.4,
+          "recall": 1.0,
+          "f1-score": 0.5714285714285714,
+          "support": 18.0
+        },
+        "class_2": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 12.0
+        },
+        "accuracy": 0.4,
+        "macro avg": {
+          "precision": 0.13333333333333333,
+          "recall": 0.3333333333333333,
+          "f1-score": 0.19047619047619047,
+          "support": 45.0
+        },
+        "weighted avg": {
+          "precision": 0.16,
+          "recall": 0.4,
+          "f1-score": 0.22857142857142854,
+          "support": 45.0
+        }
+      }
+    }
+  }
+}
