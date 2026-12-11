@@ -1,0 +1,12 @@
+{
+  "name": "Gulf Coast",
+  "dataColors": [
+    "#007F79",
+    "#DC743A",
+    "#152B49",
+    "#63B3AD"
+  ],
+  "background": "#F6F8FB",
+  "foreground": "#152B49",
+  "tableAccent": "#007F79"
+}

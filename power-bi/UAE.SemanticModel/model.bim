@@ -1,0 +1,76 @@
+{
+  "name": "UAE Population",
+  "compatibilityLevel": 1601,
+  "model": {
+    "culture": "en-US",
+    "defaultPowerBIDataSourceVersion": "powerBI_V3",
+    "annotations": [
+      {
+        "name": "PBI_QueryOrder",
+        "value": "[\"Population\"]"
+      },
+      {
+        "name": "__PBI_TimeIntelligenceEnabled",
+        "value": "0"
+      }
+    ],
+    "tables": [
+      {
+        "name": "Population",
+        "columns": [
+          {
+            "name": "Year",
+            "dataType": "int64",
+            "sourceColumn": "Year",
+            "summarizeBy": "none",
+            "formatString": "0"
+          },
+          {
+            "name": "Residents",
+            "dataType": "int64",
+            "sourceColumn": "Residents",
+            "summarizeBy": "none",
+            "formatString": "#,0"
+          }
+        ],
+        "measures": [
+          {
+            "name": "Latest year",
+            "expression": "MAX ( Population[Year] )",
+            "formatString": "0"
+          },
+          {
+            "name": "Residents at latest year",
+            "expression": "VAR Latest = [Latest year] RETURN CALCULATE ( SUM ( Population[Residents] ), Population[Year] = Latest )",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Prior year residents",
+            "expression": "VAR Prior = [Latest year] - 1 RETURN CALCULATE ( SUM ( Population[Residents] ), Population[Year] = Prior )",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Annual population growth",
+            "expression": "VAR CurrentResidents = [Residents at latest year] VAR PriorResidents = [Prior year residents] RETURN IF ( NOT ISBLANK ( PriorResidents ), DIVIDE ( CurrentResidents - PriorResidents, PriorResidents ) )",
+            "formatString": "0.0%;-0.0%;0.0%"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Population",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Snapshot = #table(type table [Year=Int64.Type, Residents=Int64.Type], {{2010, 6869838}, {2011, 7104538}, {2012, 7391448}, {2013, 7693031}, {2014, 8059440}, {2015, 8505237}, {2016, 8935095}, {2017, 9223225}, {2018, 9346701}, {2019, 9445785}, {2020, 9401038}, {2021, 9575152}, {2022, 10074977}, {2023, 10483751}, {2024, 10986400}})",
+                "in",
+                "    Snapshot"
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  }
+}
